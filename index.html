@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이성민 @119fly · 활동 아카이브</title>
+<meta name="description" content="이성민(@119fly) — 119항공 대표. 드론 방제·항공 방제 현장 기록 아카이브.">
+<meta property="og:title" content="이성민 @119fly · 활동 아카이브">
+<meta property="og:description" content="119항공 대표 이성민의 드론 방제·항공 방제 현장 기록.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://01088480404.github.io/">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2319465a'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle' fill='%23f6f5f1'%3E119%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f5f1;
+    --paper: #ffffff;
+    --ink: #17191c;
+    --sub: #5b6169;
+    --faint: #8b919a;
+    --line: #e4e2da;
+    --accent: #19465a;
+    --accent-soft: #e3edf1;
+    --tag: #0f5f86;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgb(20 25 30 / .05), 0 8px 24px rgb(20 25 30 / .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111315;
+      --paper: #191c20;
+      --ink: #eef0f2;
+      --sub: #b1b7bf;
+      --faint: #7c848d;
+      --line: #2a2e34;
+      --accent: #7fc3dc;
+      --accent-soft: #16303c;
+      --tag: #8ecdf0;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px 72px; }
+
+  /* 헤더 */
+  .hero { padding: 56px 4px 26px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; letter-spacing: .14em; font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); border-radius: 2px; }
+  h1 {
+    margin: 0 0 6px;
+    font-size: clamp(32px, 6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    font-weight: 800;
+  }
+  h1 .at { font-weight: 500; color: var(--sub); font-size: .55em; letter-spacing: 0; margin-left: 6px; vertical-align: 0.28em; }
+  .lede { margin: 14px 0 0; font-size: 16px; color: var(--sub); max-width: 46ch; }
+  .roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .roles li {
+    font-size: 13px; line-height: 1.3; padding: 7px 11px;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 999px; color: var(--ink);
+  }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 20px; font-size: 14px; font-weight: 600; }
+  .hero-links a { display: inline-flex; align-items: center; gap: 6px; }
+
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 6px 22px;
+    margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--sub); font-size: 13.5px;
+  }
+  .stats b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* 정렬 바 (상단 고정) */
+  .sortbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 0 -18px 18px; padding: 12px 18px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .sortbar .label { font-size: 13px; color: var(--sub); font-weight: 600; white-space: nowrap; }
+  .seg { display: inline-flex; background: var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .seg button {
+    appearance: none; border: 0; background: transparent; color: var(--sub);
+    font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1;
+    padding: 9px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: background .15s ease, color .15s ease;
+  }
+  .seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+
+  /* 카드 */
+  .feed { display: flex; flex-direction: column; gap: 18px; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 18px 14px;
+    box-shadow: var(--shadow);
+  }
+  .chead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .cdate { font-size: 14px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .ckind { font-size: 12px; color: var(--sub); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+
+  .gallery { position: relative; }
+  .track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    border-radius: 12px; gap: 0;
+    scrollbar-width: none; -ms-overflow-style: none;
+    outline: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+  .slide { position: relative; flex: 0 0 100%; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+  .gallery.single .slide { flex-basis: auto; width: 100%; }
+  .shot {
+    display: block; width: 100%; padding: 0; border: 0; background: var(--line);
+    border-radius: 12px; overflow: hidden; cursor: zoom-in; line-height: 0;
+  }
+  .shot img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain; }
+  .gallery.single .shot img { max-height: none; }
+  .vbadge {
+    position: absolute; left: 10px; top: 10px;
+    background: rgb(0 0 0 / .68); color: #fff; font-size: 12px; font-weight: 600;
+    padding: 4px 9px; border-radius: 999px; letter-spacing: .01em;
+  }
+  .gnav { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  .gbtn {
+    appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    width: 36px; height: 36px; border-radius: 50%;
+    font-size: 20px; line-height: 1; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .gbtn:disabled { opacity: .35; cursor: default; }
+  .gcount { font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; min-width: 44px; text-align: center; }
+  .dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .15s ease, transform .15s ease; }
+  .dots i.on { background: var(--accent); transform: scale(1.25); }
+
+  .cbody { margin: 14px 2px 0; font-size: 16px; line-height: 1.72; }
+  .cbody .tag { color: var(--tag); font-weight: 500; }
+  .vidnote { margin: 10px 2px 0; font-size: 13px; color: var(--sub); }
+  .cfoot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+  .orig { font-weight: 600; color: var(--sub); }
+  .orig:hover { color: var(--accent); }
+
+  footer.site { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }
+
+  /* 라이트박스 */
+  dialog.lb {
+    border: 0; padding: 0; background: transparent; color: #fff;
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0;
+  }
+  dialog.lb::backdrop { background: rgb(8 10 12 / .92); }
+  .lb-inner { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; }
+  .lb-img { max-width: 100%; max-height: calc(100dvh - 150px); width: auto; height: auto; object-fit: contain; border-radius: 10px; background: #000; }
+  .lb-bar { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+  .lb-bar button, .lb-close {
+    appearance: none; border: 1px solid rgb(255 255 255 / .35); background: rgb(255 255 255 / .08); color: #fff;
+    border-radius: 999px; height: 40px; min-width: 40px; padding: 0 14px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .lb-close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; }
+  .lb-cap { max-width: 760px; font-size: 13px; color: rgb(255 255 255 / .8); text-align: center; max-height: 3.2em; overflow: hidden; }
+  .lb-body { overflow: hidden; }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 0 12px 56px; }
+    .hero { padding: 40px 4px 20px; }
+    .sortbar { margin: 0 -12px 14px; padding: 10px 12px; }
+    .card { padding: 14px 14px 12px; border-radius: 16px; }
+    .seg button { padding: 9px 11px; font-size: 13px; }
+    .sortbar .label { display: none; }
+    .sortbar { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Activity Archive</p>
+    <h1>이성민<span class="at">@119fly</span></h1>
+    <p class="lede">드론 항공방제, 묘목 운송, 방제 차량, 그리고 현장의 하루하루를 기록합니다.</p>
+    <ul class="roles">
+      <li>119항공 대표</li>
+      <li>119항공 교육원 원장</li>
+      <li>실기평가조종자</li>
+      <li>k-드론방제산업협회 총괄이사</li>
+      <li>농산물품질관리원 강사</li>
+    </ul>
+    <div class="hero-links">
+      <a href="https://www.instagram.com/119fly/" target="_blank" rel="noopener">Instagram @119fly ↗</a>
+      <a href="https://github.com/01088480404" target="_blank" rel="noopener">GitHub @01088480404 ↗</a>
+    </div>
+    <div class="stats">
+      <span>수록 게시물 <b>36건</b></span>
+      <span>기간 <b>2026년 8월 ~ 2026년 12월</b> 게시분</span>
+      <span>사진 <b>154장</b></span>
+    </div>
+  </header>
+
+  <div class="sortbar" role="region" aria-label="정렬 순서">
+    <span class="label">정렬</span>
+    <div class="seg" role="group" aria-label="게시물 정렬">
+      <button type="button" id="sortOld" aria-pressed="true" data-order="old">예전 글부터</button>
+      <button type="button" id="sortNew" aria-pressed="false" data-order="new">최신 글부터</button>
+    </div>
+  </div>
+
+  <main class="feed" id="feed">
+<article class="card" data-sc="DccaL0LE0Er" data-taken="1787619676">
+  <header class="chead">
+    <time class="cdate" datetime="2026-08-25">2026.08.25 (화)</time>
+    <span class="ckind">사진 4</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 1 크게 보기"><img src="images/DccaL0LE0Er_1.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 2 크게 보기"><img src="images/DccaL0LE0Er_2.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 3 크게 보기"><img src="images/DccaL0LE0Er_3.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 4 크게 보기"><img src="images/DccaL0LE0Er_4.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 4" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.07.26 ~ 26.07.30<br>비료작업,<br>물좋은곳에서 항공방제<br><span class="tag">#드론비료</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DccaL0LE0Er/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DcccBq6k-C3" data-taken="1787620642">
+  <header class="chead">
+    <time class="cdate" datetime="2026-08-25">2026.08.25 (화)</time>
+    <span class="ckind">사진 3</span>
+  </header>
+  <div class="gallery multi" data-count="3">
+    <div class="track" tabindex="0" aria-label="사진 3장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 1 크게 보기"><img src="images/DcccBq6k-C3_1.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 2 크게 보기"><img src="images/DcccBq6k-C3_2.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 3 크게 보기"><img src="images/DcccBq6k-C3_3.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 3" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 3</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.07.31<br>7월 마지막은 괴산,충주 콩밭<br>5만평 3대 작업<br><span class="tag">#콩방제</span> <span class="tag">#괴산콩</span> <span class="tag">#충주콩</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DcccBq6k-C3/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="Dccc_cjk9iC" data-taken="1787621148">
+  <header class="chead">
+    <time class="cdate" datetime="2026-08-25">2026.08.25 (화)</time>
+    <span class="ckind">사진 3 · 영상 1</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 1 크게 보기"><img src="images/Dccc_cjk9iC_1.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 1" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 2 크게 보기"><img src="images/Dccc_cjk9iC_2.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 3 크게 보기"><img src="images/Dccc_cjk9iC_3.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 4 크게 보기"><img src="images/Dccc_cjk9iC_4.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 4" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.01 ~ 26.08.02<br>캬...죽이네<br>눈에보이는 논은 다치니 좋구나~<br><span class="tag">#최고의뜰</span> <span class="tag">#119항공</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/Dccc_cjk9iC/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/Dccc_cjk9iC/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DcceImpmq_r" data-taken="1787621747">
+  <header class="chead">
+    <time class="cdate" datetime="2026-08-25">2026.08.25 (화)</time>
+    <span class="ckind">사진 5</span>
+  </header>
+  <div class="gallery multi" data-count="5">
+    <div class="track" tabindex="0" aria-label="사진 5장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 1 크게 보기"><img src="images/DcceImpmq_r_1.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 2 크게 보기"><img src="images/DcceImpmq_r_2.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 3 크게 보기"><img src="images/DcceImpmq_r_3.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 4 크게 보기"><img src="images/DcceImpmq_r_4.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 5 크게 보기"><img src="images/DcceImpmq_r_5.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 5" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 5</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.03 ~ 26.08.04<br>안산시 단원구 섬에들어가 방제<br>7대 들어가서 4대가 추락<br>많이 어려운전기줄이 너무많은지역<br>오후 울산가기전 괴산 옥수슨 치고.<br>7시간 달려 울산으로<br><span class="tag">#안산단원구</span> <span class="tag">#119항공</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DcceImpmq_r/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DccfMgtmj5F" data-taken="1787622303">
+  <header class="chead">
+    <time class="cdate" datetime="2026-08-25">2026.08.25 (화)</time>
+    <span class="ckind">사진 5 · 영상 2</span>
+  </header>
+  <div class="gallery multi" data-count="7">
+    <div class="track" tabindex="0" aria-label="사진 7장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 1 크게 보기"><img src="images/DccfMgtmj5F_1.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 2 크게 보기"><img src="images/DccfMgtmj5F_2.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 3 크게 보기"><img src="images/DccfMgtmj5F_3.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 4 크게 보기"><img src="images/DccfMgtmj5F_4.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 5 크게 보기"><img src="images/DccfMgtmj5F_5.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 5" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="5"><button class="shot" type="button" data-open="5" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 6 크게 보기"><img src="images/DccfMgtmj5F_6.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 6" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="6"><button class="shot" type="button" data-open="6" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 7 크게 보기"><img src="images/DccfMgtmj5F_7.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 7" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 7</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.05 ~ 26.08.06<br>울산 소나무 재선충 방제<br><span class="tag">#T70</span> <span class="tag">#드론임대</span> <span class="tag">#119항공</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DccfMgtmj5F/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DccfMgtmj5F/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DccqXSomtkg" data-taken="1787628159">
+  <header class="chead">
+    <time class="cdate" datetime="2026-08-25">2026.08.25 (화)</time>
+    <span class="ckind">사진 4</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 1 크게 보기"><img src="images/DccqXSomtkg_1.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 2 크게 보기"><img src="images/DccqXSomtkg_2.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 3 크게 보기"><img src="images/DccqXSomtkg_3.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 4 크게 보기"><img src="images/DccqXSomtkg_4.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 4" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.07<br>황간농협<br><span class="tag">#컴벨포도단지</span> <span class="tag">#황간드론방제</span> <span class="tag">#119항공</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DccqXSomtkg/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DccrE8LGphx" data-taken="1787628533">
+  <header class="chead">
+    <time class="cdate" datetime="2026-08-25">2026.08.25 (화)</time>
+    <span class="ckind">사진 2</span>
+  </header>
+  <div class="gallery multi" data-count="2">
+    <div class="track" tabindex="0" aria-label="사진 2장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 1 크게 보기"><img src="images/DccrE8LGphx_1.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 2 크게 보기"><img src="images/DccrE8LGphx_2.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 2" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 2</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.08 ~ 26.08.09<br>홍동면 2틀간 작업<br><span class="tag">#홍동면드론방제</span> <span class="tag">#119항공</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DccrE8LGphx/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DcctIWhmjb6" data-taken="1787629609">
+  <header class="chead">
+    <time class="cdate" datetime="2026-08-25">2026.08.25 (화)</time>
+    <span class="ckind">사진 6 · 영상 2</span>
+  </header>
+  <div class="gallery multi" data-count="8">
+    <div class="track" tabindex="0" aria-label="사진 8장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 1 크게 보기"><img src="images/DcctIWhmjb6_1.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 2 크게 보기"><img src="images/DcctIWhmjb6_2.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 3 크게 보기"><img src="images/DcctIWhmjb6_3.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 3" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 4 크게 보기"><img src="images/DcctIWhmjb6_4.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 5 크게 보기"><img src="images/DcctIWhmjb6_5.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 5" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="5"><button class="shot" type="button" data-open="5" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 6 크게 보기"><img src="images/DcctIWhmjb6_6.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 6" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="6"><button class="shot" type="button" data-open="6" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 7 크게 보기"><img src="images/DcctIWhmjb6_7.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 7" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="7"><button class="shot" type="button" data-open="7" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 8 크게 보기"><img src="images/DcctIWhmjb6_8.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 8" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 8</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.10 ~ 26.08.11<br>전북 출장<br>뜰좋다<br>20만평<br><span class="tag">#전북드론방제</span> <span class="tag">#119항공</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DcctIWhmjb6/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DcctIWhmjb6/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="Dcc1EqzGgYy" data-taken="1787633773">
+  <header class="chead">
+    <time class="cdate" datetime="2026-08-25">2026.08.25 (화)</time>
+    <span class="ckind">사진 5</span>
+  </header>
+  <div class="gallery multi" data-count="5">
+    <div class="track" tabindex="0" aria-label="사진 5장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 1 크게 보기"><img src="images/Dcc1EqzGgYy_1.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 2 크게 보기"><img src="images/Dcc1EqzGgYy_2.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 3 크게 보기"><img src="images/Dcc1EqzGgYy_3.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 4 크게 보기"><img src="images/Dcc1EqzGgYy_4.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 5 크게 보기"><img src="images/Dcc1EqzGgYy_5.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 5" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 5</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.12<br>보은2차<br>제육, 염소탕<br>몸보신체력관리<br><span class="tag">#보은2차</span> <span class="tag">#열점박이별잎벌래</span> <span class="tag">#119항공</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/Dcc1EqzGgYy/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="Dcc2EDhmjxY" data-taken="1787634293">
+  <header class="chead">
+    <time class="cdate" datetime="2026-08-25">2026.08.25 (화)</time>
+    <span class="ckind">사진 2</span>
+  </header>
+  <div class="gallery multi" data-count="2">
+    <div class="track" tabindex="0" aria-label="사진 2장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 1 크게 보기"><img src="images/Dcc2EDhmjxY_1.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.08.25 게시물 사진 2 크게 보기"><img src="images/Dcc2EDhmjxY_2.jpg" alt="이성민(@119fly) 2026.08.25 게시물 사진 2" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 2</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.13 ~26.08.14<br>전북 공동방제<br><span class="tag">#물좋은곳</span> <span class="tag">#전북119항공</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/Dcc2EDhmjxY/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DdZDmf8moLX" data-taken="1789654656">
+  <header class="chead">
+    <time class="cdate" datetime="2026-09-17">2026.09.17 (목)</time>
+    <span class="ckind">사진 5</span>
+  </header>
+  <div class="gallery multi" data-count="5">
+    <div class="track" tabindex="0" aria-label="사진 5장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.09.17 게시물 사진 1 크게 보기"><img src="images/DdZDmf8moLX_1.jpg" alt="이성민(@119fly) 2026.09.17 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.09.17 게시물 사진 2 크게 보기"><img src="images/DdZDmf8moLX_2.jpg" alt="이성민(@119fly) 2026.09.17 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.09.17 게시물 사진 3 크게 보기"><img src="images/DdZDmf8moLX_3.jpg" alt="이성민(@119fly) 2026.09.17 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.09.17 게시물 사진 4 크게 보기"><img src="images/DdZDmf8moLX_4.jpg" alt="이성민(@119fly) 2026.09.17 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.09.17 게시물 사진 5 크게 보기"><img src="images/DdZDmf8moLX_5.jpg" alt="이성민(@119fly) 2026.09.17 게시물 사진 5" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 5</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.18~19<br>오창2차<br>괴산 밤나무를 끝으로 잘 마무리<br><span class="tag">#괴산밤나무</span> <span class="tag">#오창2차</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DdZDmf8moLX/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DdZE9UKmgu_" data-taken="1789655368">
+  <header class="chead">
+    <time class="cdate" datetime="2026-09-17">2026.09.17 (목)</time>
+    <span class="ckind">사진 5</span>
+  </header>
+  <div class="gallery multi" data-count="5">
+    <div class="track" tabindex="0" aria-label="사진 5장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.09.17 게시물 사진 1 크게 보기"><img src="images/DdZE9UKmgu__1.jpg" alt="이성민(@119fly) 2026.09.17 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.09.17 게시물 사진 2 크게 보기"><img src="images/DdZE9UKmgu__2.jpg" alt="이성민(@119fly) 2026.09.17 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.09.17 게시물 사진 3 크게 보기"><img src="images/DdZE9UKmgu__3.jpg" alt="이성민(@119fly) 2026.09.17 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.09.17 게시물 사진 4 크게 보기"><img src="images/DdZE9UKmgu__4.jpg" alt="이성민(@119fly) 2026.09.17 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.09.17 게시물 사진 5 크게 보기"><img src="images/DdZE9UKmgu__5.jpg" alt="이성민(@119fly) 2026.09.17 게시물 사진 5" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 5</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26,08.20~21<br>현도공동방제 종료후<br>울산 오후양봉 치러 울산으로 이동<br><span class="tag">#현도2차</span> <span class="tag">#울산양봉</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DdZE9UKmgu_/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfBbKZSGlHz" data-taken="1793156670">
+  <header class="chead">
+    <time class="cdate" datetime="2026-10-28">2026.10.28 (수)</time>
+    <span class="ckind">사진 2 · 영상 2</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.10.28 게시물 사진 1 크게 보기"><img src="images/DfBbKZSGlHz_1.jpg" alt="이성민(@119fly) 2026.10.28 게시물 사진 1" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.10.28 게시물 사진 2 크게 보기"><img src="images/DfBbKZSGlHz_2.jpg" alt="이성민(@119fly) 2026.10.28 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.10.28 게시물 사진 3 크게 보기"><img src="images/DfBbKZSGlHz_3.jpg" alt="이성민(@119fly) 2026.10.28 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.10.28 게시물 사진 4 크게 보기"><img src="images/DfBbKZSGlHz_4.jpg" alt="이성민(@119fly) 2026.10.28 게시물 사진 4" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.23 ~ 27<br>울산 수도작<br><span class="tag">#119항공</span> <span class="tag">#드론방제</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DfBbKZSGlHz/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfBbKZSGlHz/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfBcQP6GjcW" data-taken="1793157242">
+  <header class="chead">
+    <time class="cdate" datetime="2026-10-28">2026.10.28 (수)</time>
+    <span class="ckind">사진 3 · 영상 1</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.10.28 게시물 사진 1 크게 보기"><img src="images/DfBcQP6GjcW_1.jpg" alt="이성민(@119fly) 2026.10.28 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.10.28 게시물 사진 2 크게 보기"><img src="images/DfBcQP6GjcW_2.jpg" alt="이성민(@119fly) 2026.10.28 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.10.28 게시물 사진 3 크게 보기"><img src="images/DfBcQP6GjcW_3.jpg" alt="이성민(@119fly) 2026.10.28 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.10.28 게시물 사진 4 크게 보기"><img src="images/DfBcQP6GjcW_4.jpg" alt="이성민(@119fly) 2026.10.28 게시물 사진 4" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.08.27 ~ 28<br>충주,괴산 밭작물<br>수안보호텔 숙박<br><span class="tag">#수안보휴게소</span> <span class="tag">#밭작물</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DfBcQP6GjcW/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfBcQP6GjcW/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUmIS-GnIz" data-taken="1793799954">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-04">2026.11.04 (수)</time>
+    <span class="ckind">사진 4</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 1 크게 보기"><img src="images/DfUmIS-GnIz_1.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 2 크게 보기"><img src="images/DfUmIS-GnIz_2.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 3 크게 보기"><img src="images/DfUmIS-GnIz_3.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 4 크게 보기"><img src="images/DfUmIS-GnIz_4.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 4" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.09.01<br>26.09.02<br>전북 현장<br>오전작업<br>물맑고 시원한</div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUmIS-GnIz/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUnGfTGgnf" data-taken="1793800464">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-04">2026.11.04 (수)</time>
+    <span class="ckind">사진 7</span>
+  </header>
+  <div class="gallery multi" data-count="7">
+    <div class="track" tabindex="0" aria-label="사진 7장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 1 크게 보기"><img src="images/DfUnGfTGgnf_1.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 2 크게 보기"><img src="images/DfUnGfTGgnf_2.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 3 크게 보기"><img src="images/DfUnGfTGgnf_3.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 4 크게 보기"><img src="images/DfUnGfTGgnf_4.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 5 크게 보기"><img src="images/DfUnGfTGgnf_5.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 5" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="5"><button class="shot" type="button" data-open="5" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 6 크게 보기"><img src="images/DfUnGfTGgnf_6.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 6" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="6"><button class="shot" type="button" data-open="6" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 7 크게 보기"><img src="images/DfUnGfTGgnf_7.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 7" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 7</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.09.03 ~ 26.09.06<br>3 ~ 4일 울산 소나무재선충 방제<br>5일 진안 콩 개인방제<br>6일 울산 소나무 재선충 방제<br><span class="tag">#119항공</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUnGfTGgnf/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUqBowmgkC" data-taken="1793801997">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-04">2026.11.04 (수)</time>
+    <span class="ckind">사진 5 · 영상 1</span>
+  </header>
+  <div class="gallery multi" data-count="6">
+    <div class="track" tabindex="0" aria-label="사진 6장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 1 크게 보기"><img src="images/DfUqBowmgkC_1.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 2 크게 보기"><img src="images/DfUqBowmgkC_2.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 3 크게 보기"><img src="images/DfUqBowmgkC_3.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 3" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 4 크게 보기"><img src="images/DfUqBowmgkC_4.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 5 크게 보기"><img src="images/DfUqBowmgkC_5.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 5" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="5"><button class="shot" type="button" data-open="5" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 6 크게 보기"><img src="images/DfUqBowmgkC_6.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 6" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 6</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.09.07 현도<br>26.09.08 ~ 10 보은<br>26.09.11 ~ 13 충주,괴산,진안<br><span class="tag">#드론항고방제</span>  <span class="tag">#119항공</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DfUqBowmgkC/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUqBowmgkC/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUqs8ymo_B" data-taken="1793802352">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-04">2026.11.04 (수)</time>
+    <span class="ckind">사진 3</span>
+  </header>
+  <div class="gallery multi" data-count="3">
+    <div class="track" tabindex="0" aria-label="사진 3장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 1 크게 보기"><img src="images/DfUqs8ymo_B_1.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 2 크게 보기"><img src="images/DfUqs8ymo_B_2.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 3 크게 보기"><img src="images/DfUqs8ymo_B_3.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 3" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 3</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.09.14<br>울산 재선충방제<br>일찍끝나고 물회 간절곶 바다구경<br><span class="tag">#울산재선충</span> <span class="tag">#간절곶</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUqs8ymo_B/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUsAwhGoHT" data-taken="1793803038">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-04">2026.11.04 (수)</time>
+    <span class="ckind">사진 1 · 영상 2</span>
+  </header>
+  <div class="gallery multi" data-count="3">
+    <div class="track" tabindex="0" aria-label="사진 3장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 1 크게 보기"><img src="images/DfUsAwhGoHT_1.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 1" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 2 크게 보기"><img src="images/DfUsAwhGoHT_2.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 3 크게 보기"><img src="images/DfUsAwhGoHT_3.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 3" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 3</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.09.15 ~ 16<br>양배추<br>충주<br>2틀작업<br><span class="tag">#드론양배추농약</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DfUsAwhGoHT/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUsAwhGoHT/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUsrnYGusI" data-taken="1793803389">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-04">2026.11.04 (수)</time>
+    <span class="ckind">사진 3</span>
+  </header>
+  <div class="gallery multi" data-count="3">
+    <div class="track" tabindex="0" aria-label="사진 3장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 1 크게 보기"><img src="images/DfUsrnYGusI_1.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 2 크게 보기"><img src="images/DfUsrnYGusI_2.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 3 크게 보기"><img src="images/DfUsrnYGusI_3.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 3" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 3</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">2026.09.19<br>시즌마지막 수도작<br><span class="tag">#26년수도작종료</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUsrnYGusI/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUtc1Emiw7" data-taken="1793803793">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-04">2026.11.04 (수)</time>
+    <span class="ckind">사진 2 · 영상 1</span>
+  </header>
+  <div class="gallery multi" data-count="3">
+    <div class="track" tabindex="0" aria-label="사진 3장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 1 크게 보기"><img src="images/DfUtc1Emiw7_1.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 2 크게 보기"><img src="images/DfUtc1Emiw7_2.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 2" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 3 크게 보기"><img src="images/DfUtc1Emiw7_3.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 3" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 3</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.09.21<br>26년첫추락<br>암대체결 안한듯.<br>지원군 불러서 예약된 농가 방제완료<br><span class="tag">#26첫추락</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DfUtc1Emiw7/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUtc1Emiw7/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUuLuwmkkX" data-taken="1793804177">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-04">2026.11.04 (수)</time>
+    <span class="ckind">사진 5</span>
+  </header>
+  <div class="gallery multi" data-count="5">
+    <div class="track" tabindex="0" aria-label="사진 5장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 1 크게 보기"><img src="images/DfUuLuwmkkX_1.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 2 크게 보기"><img src="images/DfUuLuwmkkX_2.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 3 크게 보기"><img src="images/DfUuLuwmkkX_3.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 4 크게 보기"><img src="images/DfUuLuwmkkX_4.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.11.04 게시물 사진 5 크게 보기"><img src="images/DfUuLuwmkkX_5.jpg" alt="이성민(@119fly) 2026.11.04 게시물 사진 5" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 5</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.09.27<br>고구마 첫 수확<br>풀관리를 못해 수확량이 적지만<br>맛은 확실하네<br><span class="tag">#고구마수확</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUuLuwmkkX/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUuuGzGtd1" data-taken="1793804458">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-05">2026.11.05 (목)</time>
+    <span class="ckind">사진 3 · 영상 1</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 1 크게 보기"><img src="images/DfUuuGzGtd1_1.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 1" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 2 크게 보기"><img src="images/DfUuuGzGtd1_2.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 3 크게 보기"><img src="images/DfUuuGzGtd1_3.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 4 크게 보기"><img src="images/DfUuuGzGtd1_4.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 4" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.09.29<br>충주 콩<br>괴산 배추<br>농약살포<br><span class="tag">#119항공</span> <span class="tag">#대전드론방제</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DfUuuGzGtd1/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUuuGzGtd1/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUv1blGhMF" data-taken="1793805043">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-05">2026.11.05 (목)</time>
+    <span class="ckind">사진 2 · 영상 2</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 1 크게 보기"><img src="images/DfUv1blGhMF_1.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 2 크게 보기"><img src="images/DfUv1blGhMF_2.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 2" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 3 크게 보기"><img src="images/DfUv1blGhMF_3.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 4 크게 보기"><img src="images/DfUv1blGhMF_4.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 4" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.10.02 ~ 03<br>양배추, 팥<br>2틀작업<br><span class="tag">#대전드론</span> <span class="tag">#대전드론방제</span> <span class="tag">#119항공</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DfUv1blGhMF/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUv1blGhMF/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUwOrlmmSX" data-taken="1793805249">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-05">2026.11.05 (목)</time>
+    <span class="ckind">사진 4</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 1 크게 보기"><img src="images/DfUwOrlmmSX_1.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 2 크게 보기"><img src="images/DfUwOrlmmSX_2.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 3 크게 보기"><img src="images/DfUwOrlmmSX_3.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 4 크게 보기"><img src="images/DfUwOrlmmSX_4.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 4" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.10.14<br>배추농약살포<br><span class="tag">#대전드론</span> <span class="tag">#119항공</span> <span class="tag">#대전119항공</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUwOrlmmSX/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUwyVtONap" data-taken="1793805544">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-05">2026.11.05 (목)</time>
+    <span class="ckind">사진 1</span>
+  </header>
+  <div class="gallery single" data-count="1">
+    <div class="track" tabindex="0" aria-label="사진 1장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 1 크게 보기"><img src="images/DfUwyVtONap_1.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 1" loading="lazy" decoding="async"></button></figure>
+    </div>
+    
+    
+  </div>
+  <div class="cbody">26.10.23<br>괴산,충주<br>배추 14000평<br><span class="tag">#119항공</span>  <span class="tag">#배추항공방제</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUwyVtONap/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfUxpRwmhOK" data-taken="1793805992">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-05">2026.11.05 (목)</time>
+    <span class="ckind">사진 4</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 1 크게 보기"><img src="images/DfUxpRwmhOK_1.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 2 크게 보기"><img src="images/DfUxpRwmhOK_2.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 3 크게 보기"><img src="images/DfUxpRwmhOK_3.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 4 크게 보기"><img src="images/DfUxpRwmhOK_4.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 4" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.10.28<br>배추농약살포<br>아침일찍 끝내고<br>미팅하러 강원도 38선 인근<br><span class="tag">#119항공방제</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfUxpRwmhOK/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfVkFWXTjYr" data-taken="1793832591">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-05">2026.11.05 (목)</time>
+    <span class="ckind">릴스</span>
+  </header>
+  <div class="gallery single" data-count="1">
+    <div class="track" tabindex="0" aria-label="사진 1장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 1 크게 보기"><img src="images/DfVkFWXTjYr_1.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 1" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure>
+    </div>
+    
+    
+  </div>
+  <div class="cbody">26.10.30<br>김해 현수막행사<br><span class="tag">#현수막드론</span> <span class="tag">#119항공</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/reel/DfVkFWXTjYr/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/reel/DfVkFWXTjYr/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfVl3kIk2mt" data-taken="1793833372">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-05">2026.11.05 (목)</time>
+    <span class="ckind">사진 3 · 영상 1</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 1 크게 보기"><img src="images/DfVl3kIk2mt_1.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 2 크게 보기"><img src="images/DfVl3kIk2mt_2.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 3 크게 보기"><img src="images/DfVl3kIk2mt_3.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 3" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 4 크게 보기"><img src="images/DfVl3kIk2mt_4.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 4" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.11.03<br>XAG150max<br>인수<br><span class="tag">#xag150max</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DfVl3kIk2mt/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfVl3kIk2mt/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfVqQt4E0Cr" data-taken="1793835675">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-05">2026.11.05 (목)</time>
+    <span class="ckind">사진 8</span>
+  </header>
+  <div class="gallery multi" data-count="8">
+    <div class="track" tabindex="0" aria-label="사진 8장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 1 크게 보기"><img src="images/DfVqQt4E0Cr_1.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 2 크게 보기"><img src="images/DfVqQt4E0Cr_2.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 3 크게 보기"><img src="images/DfVqQt4E0Cr_3.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 4 크게 보기"><img src="images/DfVqQt4E0Cr_4.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 5 크게 보기"><img src="images/DfVqQt4E0Cr_5.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 5" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="5"><button class="shot" type="button" data-open="5" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 6 크게 보기"><img src="images/DfVqQt4E0Cr_6.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 6" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="6"><button class="shot" type="button" data-open="6" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 7 크게 보기"><img src="images/DfVqQt4E0Cr_7.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 7" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="7"><button class="shot" type="button" data-open="7" aria-label="이성민(@119fly) 2026.11.05 게시물 사진 8 크게 보기"><img src="images/DfVqQt4E0Cr_8.jpg" alt="이성민(@119fly) 2026.11.05 게시물 사진 8" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 8</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.11.04<br>대구 농업박람회<br>7시간 구경<br><span class="tag">#26대구농업박람회</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfVqQt4E0Cr/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DfmlxmomsN0" data-taken="1794403748">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-11">2026.11.11 (수)</time>
+    <span class="ckind">사진 4</span>
+  </header>
+  <div class="gallery multi" data-count="4">
+    <div class="track" tabindex="0" aria-label="사진 4장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.11 게시물 사진 1 크게 보기"><img src="images/DfmlxmomsN0_1.jpg" alt="이성민(@119fly) 2026.11.11 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.11 게시물 사진 2 크게 보기"><img src="images/DfmlxmomsN0_2.jpg" alt="이성민(@119fly) 2026.11.11 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.11 게시물 사진 3 크게 보기"><img src="images/DfmlxmomsN0_3.jpg" alt="이성민(@119fly) 2026.11.11 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.11 게시물 사진 4 크게 보기"><img src="images/DfmlxmomsN0_4.jpg" alt="이성민(@119fly) 2026.11.11 게시물 사진 4" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 4</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.11.11<br>묘목운송 현장답사<br><span class="tag">#드론묘목운송</span> <span class="tag">#119항공</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DfmlxmomsN0/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="Df5utR8TC4P" data-taken="1795045969">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-19">2026.11.19 (목)</time>
+    <span class="ckind">사진 1</span>
+  </header>
+  <div class="gallery single" data-count="1">
+    <div class="track" tabindex="0" aria-label="사진 1장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.19 게시물 사진 1 크게 보기"><img src="images/Df5utR8TC4P_1.jpg" alt="이성민(@119fly) 2026.11.19 게시물 사진 1" loading="lazy" decoding="async"></button></figure>
+    </div>
+    
+    
+  </div>
+  <div class="cbody">26.11.17<br>울산 쇼윙드론 학교행사 지원<br><span class="tag">#학교드론행사</span> <span class="tag">#쇼윙드론교육원</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/Df5utR8TC4P/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DgARm5NmlQK" data-taken="1795265590">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-21">2026.11.21 (토)</time>
+    <span class="ckind">사진 9 · 영상 2</span>
+  </header>
+  <div class="gallery multi" data-count="11">
+    <div class="track" tabindex="0" aria-label="사진 11장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 1 크게 보기"><img src="images/DgARm5NmlQK_1.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 1" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 2 크게 보기"><img src="images/DgARm5NmlQK_2.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 3 크게 보기"><img src="images/DgARm5NmlQK_3.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 4 크게 보기"><img src="images/DgARm5NmlQK_4.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 5 크게 보기"><img src="images/DgARm5NmlQK_5.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 5" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="5"><button class="shot" type="button" data-open="5" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 6 크게 보기"><img src="images/DgARm5NmlQK_6.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 6" loading="lazy" decoding="async"></button> <span class="vbadge">▶ 영상</span></figure><figure class="slide" data-index="6"><button class="shot" type="button" data-open="6" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 7 크게 보기"><img src="images/DgARm5NmlQK_7.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 7" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="7"><button class="shot" type="button" data-open="7" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 8 크게 보기"><img src="images/DgARm5NmlQK_8.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 8" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="8"><button class="shot" type="button" data-open="8" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 9 크게 보기"><img src="images/DgARm5NmlQK_9.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 9" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="9"><button class="shot" type="button" data-open="9" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 10 크게 보기"><img src="images/DgARm5NmlQK_10.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 10" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="10"><button class="shot" type="button" data-open="10" aria-label="이성민(@119fly) 2026.11.21 게시물 사진 11 크게 보기"><img src="images/DgARm5NmlQK_11.jpg" alt="이성민(@119fly) 2026.11.21 게시물 사진 11" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 11</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.11.19 ~ 20<br>한전 일은 빡시다<br>p518<br>물류배송 문의는<br>119항공,쇼윙드론,비거랩<br><span class="tag">#드론배송</span> <span class="tag">#p518비행</span> <span class="tag">#xag150max</span></div>
+  <p class="vidnote">영상이 포함된 게시물입니다. <a href="https://www.instagram.com/119fly/p/DgARm5NmlQK/" target="_blank" rel="noopener">인스타그램에서 영상 보기 ↗</a></p>
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DgARm5NmlQK/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DgChzdhmm6b" data-taken="1795341190">
+  <header class="chead">
+    <time class="cdate" datetime="2026-11-22">2026.11.22 (일)</time>
+    <span class="ckind">사진 2</span>
+  </header>
+  <div class="gallery multi" data-count="2">
+    <div class="track" tabindex="0" aria-label="사진 2장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.11.22 게시물 사진 1 크게 보기"><img src="images/DgChzdhmm6b_1.jpg" alt="이성민(@119fly) 2026.11.22 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.11.22 게시물 사진 2 크게 보기"><img src="images/DgChzdhmm6b_2.jpg" alt="이성민(@119fly) 2026.11.22 게시물 사진 2" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 2</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.11.21<br>부산 화신사이버대학 특임교수임명<br><span class="tag">#화신사이버대학</span> <span class="tag">#특임교수</span> <span class="tag">#119항공</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DgChzdhmm6b/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="DgZybMkGu9H" data-taken="1796121656">
+  <header class="chead">
+    <time class="cdate" datetime="2026-12-01">2026.12.01 (화)</time>
+    <span class="ckind">사진 7</span>
+  </header>
+  <div class="gallery multi" data-count="7">
+    <div class="track" tabindex="0" aria-label="사진 7장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.12.01 게시물 사진 1 크게 보기"><img src="images/DgZybMkGu9H_1.jpg" alt="이성민(@119fly) 2026.12.01 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.12.01 게시물 사진 2 크게 보기"><img src="images/DgZybMkGu9H_2.jpg" alt="이성민(@119fly) 2026.12.01 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.12.01 게시물 사진 3 크게 보기"><img src="images/DgZybMkGu9H_3.jpg" alt="이성민(@119fly) 2026.12.01 게시물 사진 3" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="3"><button class="shot" type="button" data-open="3" aria-label="이성민(@119fly) 2026.12.01 게시물 사진 4 크게 보기"><img src="images/DgZybMkGu9H_4.jpg" alt="이성민(@119fly) 2026.12.01 게시물 사진 4" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="4"><button class="shot" type="button" data-open="4" aria-label="이성민(@119fly) 2026.12.01 게시물 사진 5 크게 보기"><img src="images/DgZybMkGu9H_5.jpg" alt="이성민(@119fly) 2026.12.01 게시물 사진 5" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="5"><button class="shot" type="button" data-open="5" aria-label="이성민(@119fly) 2026.12.01 게시물 사진 6 크게 보기"><img src="images/DgZybMkGu9H_6.jpg" alt="이성민(@119fly) 2026.12.01 게시물 사진 6" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="6"><button class="shot" type="button" data-open="6" aria-label="이성민(@119fly) 2026.12.01 게시물 사진 7 크게 보기"><img src="images/DgZybMkGu9H_7.jpg" alt="이성민(@119fly) 2026.12.01 게시물 사진 7" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 7</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.12.01<br>27년방제차량 셋팅중<br>코브라 착륙장장착<br>하체보강 코일스프링,헬퍼스프링,<br>우레탄댐퍼스프링,코일쇼크업소버 작업<br>프로호루 장착<br><span class="tag">#27년방제차량</span> <span class="tag">#119항공</span> <span class="tag">#울산쇼윙</span> <span class="tag">#상현모터스</span> <span class="tag">#코브라착륙장</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/DgZybMkGu9H/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+<article class="card" data-sc="Dg_Lv7-ABVE" data-taken="1797376447">
+  <header class="chead">
+    <time class="cdate" datetime="2026-12-16">2026.12.16 (수)</time>
+    <span class="ckind">사진 3</span>
+  </header>
+  <div class="gallery multi" data-count="3">
+    <div class="track" tabindex="0" aria-label="사진 3장, 좌우로 넘기기">
+      <figure class="slide" data-index="0"><button class="shot" type="button" data-open="0" aria-label="이성민(@119fly) 2026.12.16 게시물 사진 1 크게 보기"><img src="images/Dg_Lv7-ABVE_1.jpg" alt="이성민(@119fly) 2026.12.16 게시물 사진 1" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="1"><button class="shot" type="button" data-open="1" aria-label="이성민(@119fly) 2026.12.16 게시물 사진 2 크게 보기"><img src="images/Dg_Lv7-ABVE_2.jpg" alt="이성민(@119fly) 2026.12.16 게시물 사진 2" loading="lazy" decoding="async"></button></figure><figure class="slide" data-index="2"><button class="shot" type="button" data-open="2" aria-label="이성민(@119fly) 2026.12.16 게시물 사진 3 크게 보기"><img src="images/Dg_Lv7-ABVE_3.jpg" alt="이성민(@119fly) 2026.12.16 게시물 사진 3" loading="lazy" decoding="async"></button></figure>
+    </div>
+    <div class="gnav"><button class="gbtn prev" type="button" aria-label="이전 사진">‹</button><span class="gcount" aria-live="polite">1 / 3</span><button class="gbtn next" type="button" aria-label="다음 사진">›</button></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="cbody">26.12.15<br>영덕 묘목운송<br>2년전 산불때 모여서 갔던 식당 다시방문<br><span class="tag">#묘목운송</span> <span class="tag">#현장조사</span></div>
+  
+  <footer class="cfoot">
+    <a class="orig" href="https://www.instagram.com/119fly/p/Dg_Lv7-ABVE/" target="_blank" rel="noopener">인스타그램 원문 ↗</a>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site">
+    <span>© 이성민 · 119항공</span>
+    <span>Instagram <a href="https://www.instagram.com/119fly/" target="_blank" rel="noopener">@119fly</a> 공개 게시물 아카이브</span>
+  </footer>
+</div>
+
+<dialog class="lb" id="lb" aria-label="사진 크게 보기">
+  <div class="lb-inner">
+    <button class="lb-close" type="button" id="lbClose" aria-label="닫기">✕ 닫기</button>
+    <img class="lb-img" id="lbImg" alt="">
+    <div class="lb-bar">
+      <button type="button" id="lbPrev" aria-label="이전 사진">‹</button>
+      <span id="lbCount"></span>
+      <button type="button" id="lbNext" aria-label="다음 사진">›</button>
+    </div>
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var feed = document.getElementById('feed');
+  var cards = Array.prototype.slice.call(feed.children);
+
+  // ---- 정렬 (기본: 예전 글부터) ----
+  function sortFeed(order) {
+    cards.sort(function (a, b) {
+      var ta = +a.dataset.taken, tb = +b.dataset.taken;
+      return order === 'old' ? ta - tb : tb - ta;
+    });
+    cards.forEach(function (c) { feed.appendChild(c); });
+  }
+  var oldBtn = document.getElementById('sortOld');
+  var newBtn = document.getElementById('sortNew');
+  function setOrder(order) {
+    sortFeed(order);
+    oldBtn.setAttribute('aria-pressed', order === 'old' ? 'true' : 'false');
+    newBtn.setAttribute('aria-pressed', order === 'new' ? 'true' : 'false');
+    try { history.replaceState(null, '', order === 'new' ? '#newest' : '#oldest'); } catch (e) {}
+  }
+  oldBtn.addEventListener('click', function () { setOrder('old'); });
+  newBtn.addEventListener('click', function () { setOrder('new'); });
+
+  // ---- 갤러리: 스와이프/버튼/점 표시 ----
+  function setupGallery(g) {
+    var track = g.querySelector('.track');
+    var slides = g.querySelectorAll('.slide');
+    var count = slides.length;
+    if (count < 2) return;
+    var prev = g.querySelector('.gbtn.prev');
+    var next = g.querySelector('.gbtn.next');
+    var counter = g.querySelector('.gcount');
+    var dots = g.querySelectorAll('.dots i');
+    function idx() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
+    function update() {
+      var i = Math.max(0, Math.min(count - 1, idx()));
+      counter.textContent = (i + 1) + ' / ' + count;
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+      prev.disabled = i === 0;
+      next.disabled = i === count - 1;
+    }
+    function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+    prev.addEventListener('click', function () { go(idx() - 1); });
+    next.addEventListener('click', function () { go(idx() + 1); });
+    var t;
+    track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    window.addEventListener('resize', update);
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
+    });
+    update();
+  }
+  document.querySelectorAll('.gallery').forEach(setupGallery);
+
+  // ---- 라이트박스 ----
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbCount = document.getElementById('lbCount');
+  var lbCap = document.getElementById('lbCap');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  var cur = [];
+  var pos = 0;
+  function show(i) {
+    if (!cur.length) return;
+    pos = (i + cur.length) % cur.length;
+    lbImg.src = cur[pos].src;
+    lbImg.alt = cur[pos].alt;
+    lbCount.textContent = (pos + 1) + ' / ' + cur.length;
+    lbPrev.disabled = cur.length < 2;
+    lbNext.disabled = cur.length < 2;
+  }
+  document.querySelectorAll('.gallery').forEach(function (g) {
+    var imgs = Array.prototype.map.call(g.querySelectorAll('.shot img'), function (im) {
+      return { src: im.getAttribute('src'), alt: im.getAttribute('alt') };
+    });
+    var cap = g.parentElement.querySelector('.cbody');
+    g.addEventListener('click', function (e) {
+      var btn = e.target.closest('.shot');
+      if (!btn) return;
+      cur = imgs; pos = +btn.parentElement.dataset.index || 0;
+      lbCap.textContent = cap ? cap.innerText : '';
+      show(pos);
+      if (typeof lb.showModal === 'function') { lb.showModal(); document.body.classList.add('lb-body'); }
+      else { window.open(imgs[pos].src, '_blank'); }
+    });
+  });
+  function closeLb() { if (lb.open) lb.close(); document.body.classList.remove('lb-body'); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lbPrev.addEventListener('click', function () { show(pos - 1); });
+  lbNext.addEventListener('click', function () { show(pos + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-inner')) closeLb(); });
+  lb.addEventListener('close', function () { document.body.classList.remove('lb-body'); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.open) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(pos - 1);
+    if (e.key === 'ArrowRight') show(pos + 1);
+  });
+  // 좌우 스와이프 (라이트박스)
+  var tx = null;
+  lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40 && cur.length > 1) show(pos + (dx < 0 ? 1 : -1));
+    tx = null;
+  }, { passive: true });
+
+  // 첫 정렬 상태 반영 (기본: 예전 글부터 / #newest 로 열면 최신부터)
+  sortFeed('old');
+  if (location.hash === '#newest') setOrder('new');
+})();
+</script>
+</body>
+</html>
